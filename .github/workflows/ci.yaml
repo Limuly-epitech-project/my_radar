@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+env:
+  GH_PUB_KEY:
+    github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: epitechcontent/epitest-docker:latest
+
+    steps:
+      - name: code_recovery
+        uses: actions/checkout@v7
+
+      - name: code_run
+        run: make
+
+      - name: coding_style_check_run
+        run: make coding_style_check
+
+      #- name: unit-tests_run
+      #  run: make tests_run
+
+  mirroring:
+    needs: [ build ]
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Install SSH key
+        uses: shimataro/ssh-key-action@v2
+        with:
+          key: ${{ secrets.GH_SSH_PRIVATE_KEY }}
+          known_hosts: $GH_PUB_KEY
+          if_key_exists: fail
+
+      - name: Setup git
+        run: |
+            git config --global user.email "yoan.houerrou@epitech.eu"
+            git config --global user.name "Limuly"
+            git remote add target "${{ vars.GH_TARGET_REPO }}"
+
+      - name: Create the verbatim branch
+        run: |
+              git checkout -b main || git checkout main
+              git push --set-upstream target main --force
