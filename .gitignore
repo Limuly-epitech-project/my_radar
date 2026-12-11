@@ -1,0 +1,7 @@
+*.o
+build
+*.gcda
+*.gcno
+unit_tests
+my_radar
+val
