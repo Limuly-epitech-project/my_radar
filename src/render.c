@@ -118,17 +118,9 @@ void render(handle_struct_t *all)
     free(all->circles);
 }
 
-static
 void my_radar(handle_struct_t *all)
 {
     create_window(all);
     render(all);
     sfRenderWindow_destroy(all->window);
-}
-
-int main(void)
-{
-    handle_struct_t all;
-
-    my_radar(&all);
 }
