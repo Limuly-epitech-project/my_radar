@@ -5,3 +5,7 @@ build
 unit_tests
 my_radar
 val
+my_radar_generator.py
+scripts
+Error_test
+log*
