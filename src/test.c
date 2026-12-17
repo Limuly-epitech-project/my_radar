@@ -9,7 +9,8 @@
 #include <limits.h>
 #include "my_radar.h"
 
-static int split_line(char *line, char *tokens[7])
+static
+int split_line(char *line, char *tokens[7])
 {
     int count = 0;
 
@@ -19,10 +20,13 @@ static int split_line(char *line, char *tokens[7])
             break;
         if (count >= 7)
             return -1;
-        tokens[count++] = line;
+        tokens[count] = line;
+        count++;
         line += my_strcspn(line, " \t\n\r");
-        if (*line != '\0')
-            *(line++) = '\0';
+        if (*line != '\0') {
+            *(line) = '\0';
+            line++;
+        }
     }
     return count;
 }
@@ -46,44 +50,40 @@ int get_uint(const char *str, int *val)
 
 int create_plane(handle_struct_t *all)
 {
-    if (all->nb_aircraft <= 0)
-        return 0;
-    all->aircraft = malloc(sizeof(struct aircraft_s) * all->nb_aircraft);
-    if (!all->aircraft)
+    struct aircraft_s *new_arr = NULL;
+
+    new_arr = malloc(sizeof(struct aircraft_s) * (all->nb_aircraft + 1));
+    if (!new_arr)
         return 84;
-    for (int i = 0; i < all->nb_aircraft; i++) {
-        all->aircraft[i].position_depart.x = 0;
-        all->aircraft[i].position_depart.y = 0;
-        all->aircraft[i].position_arrival.x = 0;
-        all->aircraft[i].position_arrival.y = 0;
-        all->aircraft[i].speed = 0;
-        all->aircraft[i].delay = 0;
-        all->aircraft[i].sprite = NULL;
-    }
-    all->aircraft_idx = 0;
+    for (int i = 0; i < all->nb_aircraft; i++)
+        new_arr[i] = all->aircraft[i];
+    free(all->aircraft);
+    all->aircraft = new_arr;
+    all->aircraft_index = all->nb_aircraft;
+    all->nb_aircraft++;
     return 0;
 }
 
 int add_plane(char **tok, handle_struct_t *all)
 {
-    int idx = all->aircraft_idx;
     int vals[6];
+    int index = 0;
 
-    if (idx >= all->nb_aircraft)
-        return 84;
     for (int i = 0; i < 6; i++) {
         if (get_uint(tok[i + 1], &vals[i]) == 84)
             return 84;
     }
-    if (vals[4] == 0)
+    if (vals[4] == 0 || create_plane(all) == 84)
         return 84;
-    all->aircraft[idx].position_depart.x = vals[0];
-    all->aircraft[idx].position_depart.y = vals[1];
-    all->aircraft[idx].position_arrival.x = vals[2];
-    all->aircraft[idx].position_arrival.y = vals[3];
-    all->aircraft[idx].speed = vals[4];
-    all->aircraft[idx].delay = vals[5];
-    all->aircraft_idx++;
+    index = all->aircraft_index;
+    all->aircraft[index].position_depart.x = vals[0];
+    all->aircraft[index].position_depart.y = vals[1];
+    all->aircraft[index].position_arrival.x = vals[2];
+    all->aircraft[index].position_arrival.y = vals[3];
+    all->aircraft[index].speed = vals[4];
+    all->aircraft[index].delay = vals[5];
+    all->aircraft[index].sprite = NULL;
+    printf("%d\n", all->aircraft[index].speed);
     return 0;
 }
 
