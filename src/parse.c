@@ -47,6 +47,9 @@ int open_file(char *filepath, handle_struct_t *all)
 
     if (filepath == NULL)
         return 84;
+    all->aircraft = NULL;
+    all->nb_aircraft = 0;
+    all->aircraft_index = 0;
     file = fopen(filepath, "r");
     if (file == NULL)
         return 84;
