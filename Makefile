@@ -21,7 +21,6 @@ SRC 	=	src/main.c 			\
 			src/manage_clock.c  \
 			src/manage_frame.c  \
 			src/manage_window.c \
-			lib/my_getnbr.c 	\
 			lib/my_strcsnp.c	\
 			lib/my_strsnp.c		\
 
