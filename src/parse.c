@@ -57,16 +57,6 @@ int is_in_window(int x, int y)
     return 1;
 }
 
-static
-int has_same_delay(handle_struct_t *all, int delay)
-{
-    for (int i = 0; i < all->nb_plane; i++) {
-        if (all->plane[i].delay == delay)
-            return 1;
-    }
-    return 0;
-}
-
 int check_script_validity(handle_struct_t *all)
 {
     if (all->nb_plane == 0 || all->nb_tower == 0)
@@ -96,7 +86,7 @@ int add_plane(char **tok, handle_struct_t *all)
     }
     if (!is_in_window(vals[0], vals[1]) || !is_in_window(vals[2], vals[3]))
         return 84;
-    if (vals[4] == 0 || has_same_delay(all, vals[5]))
+    if (vals[4] == 0)
         return 84;
     if (create_plane(all) == 84)
         return 84;
