@@ -9,3 +9,5 @@ my_radar_generator.py
 scripts
 Error_test
 log*
+test*
+boostrap.c
