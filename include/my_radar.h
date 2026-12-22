@@ -11,14 +11,15 @@
     #include <CSFML/Graphics.h>
     #include <stdio.h>
 
-typedef struct aircraft_s {
+typedef struct plane_s {
     sfSprite *sprite;
     sfVector2f position_depart;
     sfVector2f position_arrival;
     int speed;
     int delay;
     int number;
-}aircraft_t;
+    bool is_alive;
+}plane_t;
 
 typedef struct tower_s {
     sfSprite *sprite;
@@ -28,15 +29,16 @@ typedef struct tower_s {
 }tower_t;
 
 typedef struct handle_struct_s {
-    aircraft_t *aircraft;
+    plane_t *plane;
     tower_t *tower;
     sfRenderWindow *window;
     sfClock *clock;
     unsigned int max_frame;
     sfCircleShape **circles;
     int total;
-    int nb_aircraft;
-    int aircraft_index;
+    int nb_plane;
+    int plane_index;
+    sfTexture *plane_texture;
 }handle_struct_t;
 
 int my_strcspn(char *source, char *reject);
@@ -50,5 +52,11 @@ int open_file(char *filepath, handle_struct_t *all);
 int create_window(handle_struct_t *all);
 void create_clock(handle_struct_t *all);
 void set_frame_rate(handle_struct_t *all);
+
+void init_planes(handle_struct_t *all);
+void destroy_planes(handle_struct_t *all);
+sfSprite *create_plane_sprite(handle_struct_t *all, int i);
+int is_intersecting_planes(sfSprite *s1, sfSprite *s2);
+void draw_planes(handle_struct_t *all);
 
 #endif

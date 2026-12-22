@@ -50,17 +50,17 @@ int get_uint(const char *str, int *val)
 
 int create_plane(handle_struct_t *all)
 {
-    struct aircraft_s *new_arr = NULL;
+    struct plane_s *new_arr = NULL;
 
-    new_arr = malloc(sizeof(struct aircraft_s) * (all->nb_aircraft + 1));
+    new_arr = malloc(sizeof(struct plane_s) * (all->nb_plane + 1));
     if (!new_arr)
         return 84;
-    for (int i = 0; i < all->nb_aircraft; i++)
-        new_arr[i] = all->aircraft[i];
-    free(all->aircraft);
-    all->aircraft = new_arr;
-    all->aircraft_index = all->nb_aircraft;
-    all->nb_aircraft++;
+    for (int i = 0; i < all->nb_plane; i++)
+        new_arr[i] = all->plane[i];
+    free(all->plane);
+    all->plane = new_arr;
+    all->plane_index = all->nb_plane;
+    all->nb_plane++;
     return 0;
 }
 
@@ -75,15 +75,15 @@ int add_plane(char **tok, handle_struct_t *all)
     }
     if (vals[4] == 0 || create_plane(all) == 84)
         return 84;
-    index = all->aircraft_index;
-    all->aircraft[index].position_depart.x = vals[0];
-    all->aircraft[index].position_depart.y = vals[1];
-    all->aircraft[index].position_arrival.x = vals[2];
-    all->aircraft[index].position_arrival.y = vals[3];
-    all->aircraft[index].speed = vals[4];
-    all->aircraft[index].delay = vals[5];
-    all->aircraft[index].sprite = NULL;
-    printf("%d\n", all->aircraft[index].speed);
+    index = all->plane_index;
+    all->plane[index].position_depart.x = vals[0];
+    all->plane[index].position_depart.y = vals[1];
+    all->plane[index].position_arrival.x = vals[2];
+    all->plane[index].position_arrival.y = vals[3];
+    all->plane[index].speed = vals[4];
+    all->plane[index].delay = vals[5];
+    all->plane[index].sprite = NULL;
+    printf("%d\n", all->plane[index].speed);
     return 0;
 }
 
