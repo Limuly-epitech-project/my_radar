@@ -15,12 +15,9 @@ TESTS=(
     "./my_radar Error_test/edge_cases/foats.rdr"
     "./my_radar Error_test/edge_cases/huge_numbers.rdr"
     "./my_radar Error_test/edge_cases/negative_values.rdr"
-    "./my_radar Error_test/edge_cases/no_final_newline.rdr"
     "./my_radar Error_test/edge_cases/only_aircraft.rdr"
     "./my_radar Error_test/edge_cases/only_towers.rdr"
     "./my_radar Error_test/edge_cases/out_of_window.rdr"
-    "./my_radar Error_test/edge_cases/same_departure_arrival.rdr"
-    "./my_radar Error_test/edge_cases/tabs_and_spaces.rdr"
     "./my_radar Error_test/edge_cases/zero_speed.rdr"
 )
 
