@@ -17,6 +17,7 @@ SRC 	=	src/main.c 			\
 			src/parse.c			\
 			src/test.c 			\
 			src/render.c		\
+			src/plane.c         \
 			src/manage_clock.c  \
 			src/manage_frame.c  \
 			src/manage_window.c \
