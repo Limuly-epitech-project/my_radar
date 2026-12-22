@@ -15,9 +15,11 @@ LDCSFML	 = -lcsfml-graphics -lcsfml-window -lcsfml-system -lcsfml-audio -lm
 
 SRC 	=	src/main.c 			\
 			src/parse.c			\
-			src/test.c 			\
+			src/open_file.c 	\
 			src/render.c		\
 			src/plane.c         \
+			src/tower.c 		\
+			src/create_asset.c	\
 			src/manage_clock.c  \
 			src/manage_frame.c  \
 			src/manage_window.c \
