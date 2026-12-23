@@ -79,5 +79,6 @@ void my_radar(handle_struct_t *all)
     create_clock(all);
     set_frame_rate(all);
     render(all);
+    sfClock_destroy(all->clock);
     sfRenderWindow_destroy(all->window);
 }
