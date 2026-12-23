@@ -1,0 +1,12 @@
+./my_radar: Air traffic simulation panel
+
+USAGE
+  ./my_radar [OPTIONS] path_to_script
+    path_to_script  The path to the script file.
+
+OPTIONS
+  -h  Print the usage and quit.
+
+USER INTERACTIONS
+  'L' key  Show/hide hitboxes and areas.
+  'S' key  Show/hide sprites.
